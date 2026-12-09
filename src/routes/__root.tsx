@@ -8,10 +8,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${site.name} | House Painting in ${site.shortLocation}` },
+      { title: `${site.name} | House Painting in ${site.seoLocation}` },
       { name: "description", content: site.description },
       { name: "theme-color", content: "#5A6B4A" },
-      { property: "og:title", content: `${site.name} | House Painting in ${site.shortLocation}` },
+      { property: "og:title", content: `${site.name} | House Painting in ${site.seoLocation}` },
       { property: "og:description", content: site.description },
       { property: "og:image", content: "/og.jpg" },
       { name: "og:type", content: "website" },

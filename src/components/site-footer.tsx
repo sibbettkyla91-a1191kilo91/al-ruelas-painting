@@ -47,7 +47,7 @@ export function SiteFooter() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/60">Contact</p>
           <ul className="mt-3 space-y-2 text-sm text-cream/85">
-            <li>{site.shortLocation}</li>
+            <li>Serving Albany, Lebanon &amp; Corvallis, Oregon</li>
             {hasPhone() ? (
               <li>
                 <a href={telHref()}>{site.phoneLabel || site.phone}</a>
