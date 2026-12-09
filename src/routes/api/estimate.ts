@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { estimateSchema } from "@/lib/estimate";
+import { buildForwardRequest, validatePhotoPayload } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/api/estimate")({
@@ -16,22 +17,23 @@ export const Route = createFileRoute("/api/estimate")({
         if (!parsed.success) {
           return Response.json({ ok: false, error: "Please check the form and try again." }, { status: 400 });
         }
+        const photos = validatePhotoPayload((body as { photos?: unknown }).photos);
+        if (!photos.ok) {
+          return Response.json({ ok: false, error: photos.error }, { status: 400 });
+        }
 
         const endpoint = site.estimateEndpoint;
         if (endpoint) {
           try {
-            const forwarded = await fetch(endpoint, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify(parsed.data),
-            });
+            const { body: forwardBody, headers } = buildForwardRequest(parsed.data, photos.photos);
+            const forwarded = await fetch(endpoint, { method: "POST", headers, body: forwardBody });
             if (!forwarded.ok) {
               return Response.json(
                 { ok: false, error: "Could not deliver the request. Try again shortly." },
                 { status: 502 },
               );
             }
-            return Response.json({ ok: true, delivery: "forwarded" });
+            return Response.json({ ok: true, delivery: "forwarded", photos: photos.photos.length });
           } catch {
             return Response.json(
               { ok: false, error: "Could not reach the estimate inbox." },
@@ -40,7 +42,7 @@ export const Route = createFileRoute("/api/estimate")({
           }
         }
 
-        return Response.json({ ok: true, delivery: "local" });
+        return Response.json({ ok: true, delivery: "local", photos: photos.photos.length });
       },
     },
   },

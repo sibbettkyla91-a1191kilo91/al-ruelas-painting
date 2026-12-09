@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  Netlify Forms definition for estimate requests.
+
+  The site's pages are rendered on the server, so Netlify can't see the real
+  form when it scans the deploy. This static file tells Netlify which fields
+  to accept, and the quote form posts to /__forms.html (see
+  src/lib/netlify-form.ts).
+
+  Netlify keeps only the fields listed here. If you add a field to the quote
+  form, add it here too. `npm test` checks that the two match.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Estimate request form</title>
+  </head>
+  <body>
+    <form
+      name="estimate-request"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      enctype="multipart/form-data"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="estimate-request" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <input name="propertyType" />
+      <input name="job" />
+      <input name="scope" />
+      <input name="contactMethod" />
+      <textarea name="message"></textarea>
+      <input name="photoCount" />
+      <input name="photo-1" type="file" />
+      <input name="photo-2" type="file" />
+      <input name="photo-3" type="file" />
+      <input name="photo-4" type="file" />
+      <input name="photo-5" type="file" />
+      <input name="photo-6" type="file" />
+    </form>
+  </body>
+</html>

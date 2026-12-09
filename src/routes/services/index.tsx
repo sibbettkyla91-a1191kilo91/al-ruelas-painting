@@ -10,7 +10,7 @@ export const Route = createFileRoute("/services/")({
       { title: `Services | ${site.name}` },
       {
         name: "description",
-        content: "Interior and exterior residential painting, prep, trim, and color help in Albany, Oregon.",
+        content: "Interior and exterior residential painting, prep, trim, and color help in Albany, Lebanon, and Corvallis, Oregon.",
       },
     ],
   }),

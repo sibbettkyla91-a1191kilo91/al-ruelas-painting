@@ -21,7 +21,7 @@ function AboutPage() {
           <SectionHeading
             kicker="About"
             title="Local painting, done carefully."
-            lede="Al's Painting is a residential painting company in Albany, Oregon. We work on interiors and exteriors for homeowners who want the house treated with respect while the work happens."
+            lede="Al's Painting is a residential painting company based in Albany, Oregon, serving Albany, Lebanon, and Corvallis. We work on interiors and exteriors for homeowners who want the house treated with respect while the work happens."
           />
           <p className="mt-6 text-muted">
             This page is ready for a real story — years in the trade, who shows up on site, and how Al likes to run a job. Until those details are written, here's the standard we already hold:

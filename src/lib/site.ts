@@ -5,10 +5,12 @@
 export const site = {
   name: "Al's Painting",
   legalName: "Al Ruelas Painting",
-  tagline: "Residential interior and exterior painting in Albany, Oregon.",
-  shortLocation: "Albany, Oregon",
+  tagline: "Residential interior and exterior painting in Albany, Lebanon, and Corvallis, Oregon.",
+  shortLocation: "Albany · Lebanon · Corvallis",
+  /** Used in page titles and search descriptions. */
+  seoLocation: "Albany, Lebanon & Corvallis, Oregon",
   description:
-    "Al's Painting is a straightforward residential painting company for Albany homes — rooms, exteriors, trim, and the prep that makes the finish last.",
+    "Al's Painting is a straightforward residential painting company for homes in Albany, Lebanon, and Corvallis — rooms, exteriors, trim, and the prep that makes the finish last.",
 
   /** tel: link. Leave blank until the real number is confirmed. */
   phone: "",
@@ -24,15 +26,30 @@ export const site = {
   licenseNumber: "",
 
   serviceArea: {
-    primary: ["Albany"],
+    primary: ["Albany", "Lebanon", "Corvallis"],
+    /** One short line per town for the service-area cards. */
+    towns: [
+      { name: "Albany", note: "Home base. Interior and exterior painting across town." },
+      { name: "Lebanon", note: "Interior and exterior painting for Lebanon homes." },
+      { name: "Corvallis", note: "Interior and exterior painting for Corvallis homes." },
+    ],
     nearbyNote:
-      "Homes in Albany first. Nearby Willamette Valley towns by request — add the list here when the service radius is confirmed.",
+      "Albany, Lebanon, and Corvallis are our regular service area. Nearby Willamette Valley towns by request.",
     nearby: [] as string[],
   },
 
   /**
-   * Set to a Formspree / Getform / Netlify Forms endpoint to deliver estimate
-   * requests. Until then, the form validates and stores a local confirmation only.
+   * true = estimate requests and photos go to Netlify Forms (Netlify dashboard →
+   * Forms → "estimate-request"). Form detection must be turned on in Netlify.
+   * See README → "Receiving estimate requests". In local dev (`npm run dev`)
+   * requests are checked but not delivered.
+   */
+  netlifyForms: true,
+
+  /**
+   * Only used when netlifyForms is false: a Formspree / Getform endpoint to
+   * forward requests to. With neither set, the form validates and stores a
+   * local confirmation only.
    */
   estimateEndpoint: "",
 } as const;
@@ -40,6 +57,7 @@ export const site = {
 export const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/paint-and-finishes", label: "Paint & Finishes" },
   { to: "/work", label: "Our Work" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -234,6 +252,22 @@ export const gallery: GalleryItem[] = [
     placeholder: true,
   },
 ];
+
+export type BeforeAfterPair = {
+  before: string;
+  after: string;
+  /** Describes what changed, e.g. "Living room repainted from tan to soft white". */
+  alt: string;
+  caption: string;
+};
+
+/**
+ * Before/after photo pairs for the Our Work page. Empty until real job photos
+ * exist: drop both images in public/images/ and add an entry like:
+ *   { before: "/images/kitchen-before.jpg", after: "/images/kitchen-after.jpg",
+ *     alt: "Kitchen cabinets painted from oak to white", caption: "Kitchen cabinets, Albany" },
+ */
+export const beforeAfter: BeforeAfterPair[] = [];
 
 export function hasPhone() {
   return Boolean(site.phone);
