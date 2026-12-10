@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
-  publish = ".output/public"
+  # On Netlify, Nitro builds with its "netlify" preset: static files go to dist/
+  # and the server-rendering function to .netlify/functions-internal/.
+  # (A local `npm run build` writes to .output/ instead; that's only for `npm run preview`.)
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
